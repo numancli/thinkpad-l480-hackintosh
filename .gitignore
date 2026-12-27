@@ -1,0 +1,6 @@
+# macOS litter
+.DS_Store
+._*
+# config backups contain real serials
+config-*.plist
+*.bak
