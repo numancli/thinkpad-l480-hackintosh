@@ -34,12 +34,13 @@ I have only run this on Sequoia. Other macOS versions are untested.
 |---|---|
 | Installing and starting macOS | ✅ Works |
 | External monitor | ✅ Works |
-| Built-in screen | ⚠️ macOS detects it, but its backlight went off once Apple's graphics driver loaded. This EFI contains a fix that is **not confirmed yet**; see [Backlight](#backlight) |
-| Wi-Fi | ⚠️ The driver loads with the [HeliPort](https://github.com/OpenIntelWireless/HeliPort) app. Networks don't appear in the normal macOS Wi-Fi menu |
+| Built-in screen | ❌ **Not usable yet.** The backlight now comes on, but the picture is black; see [Backlight](#backlight). Use an external monitor for now |
+| Sound, touchpad, battery | ✅ Work |
+| Wi-Fi | ✅ Works with the [HeliPort](https://github.com/OpenIntelWireless/HeliPort) app. Networks don't appear in the normal macOS Wi-Fi menu |
 | Bluetooth | ❌ Drivers are included but turned off in `config.plist` |
 | Closing the lid | ❌ Doesn't sleep the laptop, because `SSDT-LIDOPEN` always reports the lid as open |
 | Fingerprint reader | ❌ No macOS driver |
-| Sound, microphone, Ethernet, touchpad, brightness keys, battery, sleep, camera | ❔ Set up where a driver is needed, but not fully tested |
+| Microphone, Ethernet, brightness keys, sleep, camera | ❔ Set up where a driver is needed, but not fully tested |
 
 If you test something on your L480, please open an issue with the result.
 
@@ -140,7 +141,7 @@ When Apple's graphics driver starts, it writes a value that seems to turn this l
 - `-igfxblt` makes WhateverGreen reuse the backlight values it finds at startup instead of Apple's.
 - `SSDT-PNLF` puts good values there first.
 
-**Use the two together**, and don't swap in the standard `SSDT-PNLF`, which writes the same bad value. Even if the fix works, expect the brightness to stay at about 80%.
+**Use the two together**, and don't swap in the standard `SSDT-PNLF`, which writes the same bad value. With this fix the backlight comes on, but the built-in screen still shows only black, so there is a second problem that isn't solved yet. Expect the brightness to stay at about 80%.
 
 ## Credits
 
